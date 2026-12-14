@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"io"
 	"log"
 	"os"
 	"path/filepath"
@@ -1038,7 +1039,12 @@ func (a *App) ReadImageAsDataURL(path string) (string, error) {
 		return "", fmt.Errorf("unsupported image file: %s", path)
 	}
 
-	data, err := os.ReadFile(path)
+	f, err := os.Open(path)
+	if err != nil {
+		return "", fmt.Errorf("read file: %w", err)
+	}
+	defer f.Close()
+	info, err := f.Stat()
 	if err != nil {
 		return "", fmt.Errorf("read file: %w", err)
 	}
@@ -1057,8 +1063,20 @@ func (a *App) ReadImageAsDataURL(path string) (string, error) {
 		mime = "image/bmp"
 	}
 
-	encoded := base64.StdEncoding.EncodeToString(data)
-	return fmt.Sprintf("data:%s;base64,%s", mime, encoded), nil
+	// Encode the file into one buffer of the final size. A large photo then
+	// is in memory once, not as file bytes, base64 and the joined string.
+	prefix := "data:" + mime + ";base64,"
+	var b strings.Builder
+	b.Grow(len(prefix) + base64.StdEncoding.EncodedLen(int(info.Size())))
+	b.WriteString(prefix)
+	enc := base64.NewEncoder(base64.StdEncoding, &b)
+	if _, err := io.Copy(enc, f); err != nil {
+		return "", fmt.Errorf("read file: %w", err)
+	}
+	if err := enc.Close(); err != nil {
+		return "", fmt.Errorf("encode file: %w", err)
+	}
+	return b.String(), nil
 }
 
 // SaveDataURLToFile saves a base64 data URL as a file.
