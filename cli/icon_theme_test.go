@@ -31,7 +31,7 @@ func TestShowBlueprintPrintsIconTheme(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	code, output := captureStdout(t, func() int {
+	code, output := captureStdoutCode(t, func() int {
 		return runShowBlueprint([]string{"Portable"})
 	})
 	if code != 0 {
@@ -62,7 +62,7 @@ func TestBuildURLImportStatePreservesSafeMissingIconTheme(t *testing.T) {
 	}
 }
 
-func captureStdout(t *testing.T, run func() int) (int, string) {
+func captureStdoutCode(t *testing.T, run func() int) (int, string) {
 	t.Helper()
 	r, w, err := os.Pipe()
 	if err != nil {
