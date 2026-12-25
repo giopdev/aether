@@ -511,6 +511,7 @@ func (a *App) ListBlueprints() ([]map[string]interface{}, error) {
 		}
 		result[i] = map[string]interface{}{
 			"name":      bp.Name,
+			"filename":  bp.Filename,
 			"timestamp": bp.Timestamp,
 			"palette": map[string]interface{}{
 				"colors":           bp.Palette.Colors,
