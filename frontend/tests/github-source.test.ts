@@ -10,7 +10,7 @@ import {
     ListGitHubImages,
     GetGitHubThumbnail,
     DownloadWallpaper,
-    ToggleFavorite,
+    SetFavorite,
     GetFavorites,
 } from '../wailsjs/go/main/App';
 import {deferred, render, settle} from './setup';
@@ -24,7 +24,7 @@ vi.mock('../wailsjs/go/main/App', () => ({
     ListGitHubImages: vi.fn(),
     GetGitHubThumbnail: vi.fn(),
     DownloadWallpaper: vi.fn(),
-    ToggleFavorite: vi.fn(),
+    SetFavorite: vi.fn(),
     GetFavorites: vi.fn().mockResolvedValue([]),
     GetWallpaperTags: vi.fn().mockResolvedValue({labels: [], assignments: {}}),
     IsMacOS: vi.fn().mockResolvedValue(false),
@@ -53,7 +53,7 @@ beforeEach(async () => {
     vi.mocked(DownloadWallpaper)
         .mockReset()
         .mockResolvedValue('/downloaded.png');
-    vi.mocked(ToggleFavorite).mockReset().mockResolvedValue(true);
+    vi.mocked(SetFavorite).mockReset().mockResolvedValue();
     vi.mocked(GetFavorites).mockReset().mockResolvedValue([]);
     await favorites.refreshFavorites();
     vi.stubGlobal(
@@ -127,10 +127,11 @@ test('repository hearts use the shared favorites store', async () => {
         .querySelector<HTMLButtonElement>('[aria-label="Add to favorites"]')!
         .click();
     await settle();
-    expect(ToggleFavorite).toHaveBeenCalledExactlyOnceWith(
+    expect(SetFavorite).toHaveBeenCalledExactlyOnceWith(
         image.url,
         'github',
-        {name: image.name}
+        {name: image.name},
+        true
     );
     expect(favorites.isFavorite(image.url)).toBe(true);
 });

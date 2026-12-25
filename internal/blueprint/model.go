@@ -3,6 +3,7 @@ package blueprint
 import (
 	"encoding/json"
 
+	"aether/internal/color"
 	"aether/internal/icontheme"
 )
 
@@ -45,6 +46,8 @@ func (b *Blueprint) SetIconThemeSelection(selection icontheme.Selection) error {
 }
 
 // UnmarshalJSON removes state for integrations no longer supported by Aether.
+// It also writes each "#rgb" color as "#rrggbb", because templates read 6 digits.
+// A load does not write the file.
 func (b *Blueprint) UnmarshalJSON(data []byte) error {
 	type Alias Blueprint
 	var decoded Alias
@@ -53,7 +56,20 @@ func (b *Blueprint) UnmarshalJSON(data []byte) error {
 	}
 	*b = Blueprint(decoded)
 	delete(b.AppOverrides, "gtk")
+	for i, value := range b.Palette.Colors {
+		b.Palette.Colors[i] = color.ExpandShortHex(value)
+	}
+	expandColors(b.Palette.ExtendedColors)
+	for _, overrides := range b.AppOverrides {
+		expandColors(overrides)
+	}
 	return nil
+}
+
+func expandColors(colors map[string]string) {
+	for key, value := range colors {
+		colors[key] = color.ExpandShortHex(value)
+	}
 }
 
 // PaletteData holds the palette colors and associated data.

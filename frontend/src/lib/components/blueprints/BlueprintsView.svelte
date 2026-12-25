@@ -37,13 +37,13 @@
         }
     }
 
-    async function handleDelete(name: string) {
+    async function handleDelete({name, filename = ''}: Blueprint) {
         try {
             const {DeleteBlueprint} = await import(
                 '../../../../wailsjs/go/main/App'
             );
-            await DeleteBlueprint(name);
-            blueprints = blueprints.filter(b => b.name !== name);
+            await DeleteBlueprint(filename);
+            blueprints = blueprints.filter(b => b.filename !== filename);
             showToast(`Deleted: ${name}`);
         } catch {
             showToast('Couldn’t delete that theme');
@@ -121,7 +121,7 @@
                     <BlueprintCard
                         blueprint={bp}
                         onload={() => handleLoad(bp)}
-                        ondelete={() => handleDelete(bp.name)}
+                        ondelete={() => handleDelete(bp)}
                     />
                 {/each}
             </div>

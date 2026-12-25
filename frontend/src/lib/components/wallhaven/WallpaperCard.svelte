@@ -59,7 +59,7 @@
                 resolution: wallpaper.resolution,
             });
         } catch (err) {
-            console.error('ToggleFavorite failed', err);
+            console.error('SetFavorite failed', err);
             showToast('Could not update favorites');
         }
     }

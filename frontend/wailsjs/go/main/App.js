@@ -266,6 +266,10 @@ export function SetExtractionMode(arg1) {
   return window['go']['main']['App']['SetExtractionMode'](arg1);
 }
 
+export function SetFavorite(arg1, arg2, arg3, arg4) {
+  return window['go']['main']['App']['SetFavorite'](arg1, arg2, arg3, arg4);
+}
+
 export function SetWallhavenAPIKey(arg1) {
   return window['go']['main']['App']['SetWallhavenAPIKey'](arg1);
 }
@@ -280,8 +284,4 @@ export function SyncState(arg1) {
 
 export function ThemeFolderExists(arg1) {
   return window['go']['main']['App']['ThemeFolderExists'](arg1);
-}
-
-export function ToggleFavorite(arg1, arg2, arg3) {
-  return window['go']['main']['App']['ToggleFavorite'](arg1, arg2, arg3);
 }

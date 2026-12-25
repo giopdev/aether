@@ -143,6 +143,8 @@ export function SearchWallhaven(arg1:wallhaven.SearchParams):Promise<wallhaven.S
 
 export function SetExtractionMode(arg1:string):Promise<void>;
 
+export function SetFavorite(arg1:string,arg2:string,arg3:Record<string, any>,arg4:boolean):Promise<void>;
+
 export function SetWallhavenAPIKey(arg1:string):Promise<void>;
 
 export function StartBatchProcessing(arg1:Array<string>,arg2:boolean):Promise<void>;
@@ -150,5 +152,3 @@ export function StartBatchProcessing(arg1:Array<string>,arg2:boolean):Promise<vo
 export function SyncState(arg1:main.SyncStateRequest):Promise<void>;
 
 export function ThemeFolderExists(arg1:string):Promise<boolean>;
-
-export function ToggleFavorite(arg1:string,arg2:string,arg3:Record<string, any>):Promise<boolean>;
