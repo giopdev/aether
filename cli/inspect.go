@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 
 	"aether/internal/extraction"
 	"aether/internal/omarchy"
@@ -28,6 +29,10 @@ func resolvePalette(source string, lightMode bool) ([16]string, error) {
 	}
 	path := expandHome(source)
 	if _, statErr := os.Stat(path); statErr != nil {
+		// A JSON array that does not parse gets its own error.
+		if parseErr != nil && strings.HasPrefix(strings.TrimSpace(source), "[") {
+			return palette, parseErr
+		}
 		return palette, fmt.Errorf("source not found: %s", source)
 	}
 	extracted, err := extraction.ExtractColors(path, lightMode, "normal")
