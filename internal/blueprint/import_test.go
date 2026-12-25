@@ -345,3 +345,76 @@ func TestImportJSONRejectsTemplateInjection(t *testing.T) {
 		t.Fatal("ImportJSON() accepted a non-color template payload")
 	}
 }
+
+func TestParseBase16EqualsImportBase16(t *testing.T) {
+	content := "scheme: \"Test Scheme\"\nauthor: \"x\"\n" +
+		"base00: \"101010\"\nbase01: \"202020\"\nbase02: \"303030\"\nbase03: \"404040\"\n" +
+		"base04: \"505050\"\nbase05: \"606060\"\nbase06: \"707070\"\nbase07: \"808080\"\n" +
+		"base08: \"900000\"\nbase09: \"a00000\"\nbase0A: \"b0b000\"\nbase0B: \"00c000\"\n" +
+		"base0C: \"00d0d0\"\nbase0D: \"0000e0\"\nbase0E: \"e000e0\"\nbase0F: \"f08000\"\n"
+	path := filepath.Join(t.TempDir(), "sample.yaml")
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	fromFile, err := ImportBase16(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	parsed, err := ParseBase16([]byte(content), "sample")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fromFile.Name != parsed.Name || fromFile.Name != "Test Scheme" {
+		t.Fatalf("names differ: %q, %q", fromFile.Name, parsed.Name)
+	}
+	if strings.Join(fromFile.Palette.Colors, ",") != strings.Join(parsed.Palette.Colors, ",") {
+		t.Fatalf("colors differ: %v, %v", fromFile.Palette.Colors, parsed.Palette.Colors)
+	}
+
+	noName := strings.Replace(content, "scheme: \"Test Scheme\"\n", "", 1)
+	if err := os.WriteFile(path, []byte(noName), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	fromFile, err = ImportBase16(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	parsed, err = ParseBase16([]byte(noName), "sample")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fromFile.Name != "sample" || parsed.Name != "sample" {
+		t.Fatalf("fallback names: %q, %q", fromFile.Name, parsed.Name)
+	}
+}
+
+func TestParseBase16ReadsLightOrDark(t *testing.T) {
+	tests := []struct {
+		name, variant, background string
+		want                      bool
+	}{
+		{"light variant", "variant: \"light\"\n", "707070", true},
+		{"dark variant", "variant: \"dark\"\n", "909090", false},
+		{"no variant, bright background", "", "eff1f5", true},
+		{"no variant, dark background", "", "1e1e2e", false},
+		{"no variant, bright short background", "", "fff", true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			content := tt.variant + "base00: \"" + tt.background + "\"\n"
+			for i := 1; i < 16; i++ {
+				content += fmt.Sprintf("base%02X: \"4c4f69\"\n", i)
+			}
+			bp, err := ParseBase16([]byte(content), "sample")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if bp.Palette.LightMode != tt.want {
+				t.Fatalf("LightMode = %v, want %v", bp.Palette.LightMode, tt.want)
+			}
+			if got := bp.Palette.Colors[0]; len(got) != 7 {
+				t.Fatalf("background = %q, want six digits", got)
+			}
+		})
+	}
+}
