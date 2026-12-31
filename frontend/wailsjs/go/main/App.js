@@ -190,6 +190,10 @@ export function ListBlueprints() {
   return window['go']['main']['App']['ListBlueprints']();
 }
 
+export function ListGallery() {
+  return window['go']['main']['App']['ListGallery']();
+}
+
 export function ListGitHubImages(arg1) {
   return window['go']['main']['App']['ListGitHubImages'](arg1);
 }
@@ -220,6 +224,10 @@ export function PreviewExtractColors(arg1, arg2, arg3) {
 
 export function ReadImageAsDataURL(arg1) {
   return window['go']['main']['App']['ReadImageAsDataURL'](arg1);
+}
+
+export function ReadRemoteImage(arg1) {
+  return window['go']['main']['App']['ReadRemoteImage'](arg1);
 }
 
 export function RefreshInstalledIconThemes() {

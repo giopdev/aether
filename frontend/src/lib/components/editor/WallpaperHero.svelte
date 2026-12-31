@@ -28,6 +28,7 @@
         loadFullImage,
         isPending,
     } from '$lib/stores/imagecache.svelte';
+    import {isGif} from '$lib/utils/gif';
     import ImagePreview from '$lib/components/shared/ImagePreview.svelte';
 
     let {onedit, expanded = false}: {onedit?: () => void; expanded?: boolean} =
@@ -46,6 +47,7 @@
             .slice(0, wallpaperPath.lastIndexOf('/'))
             .replace(/^\/(?:home|Users)\/[^/]+/, '~')
     );
+    let animated = $derived(isGif(wallpaperPath));
     let naturalSize = $state('');
     let wallpaperMeta = $derived(
         [naturalSize, wallpaperFolder].filter(Boolean).join(' · ')
@@ -422,7 +424,9 @@
                     {#if onedit}
                         {@render toolButton(
                             'Edit wallpaper',
-                            'Edit: crop, adjust, filters',
+                            animated
+                                ? 'Edit a still copy: crop, adjust, filters'
+                                : 'Edit: crop, adjust, filters',
                             'M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z',
                             onedit
                         )}
@@ -431,7 +435,7 @@
                         blurred ? 'Remove blur' : 'Heavy blur wallpaper',
                         blurred
                             ? 'Use the original image without blur'
-                            : 'Apply a blurred copy. Extract colors from the original image.',
+                            : `Apply a blurred ${animated ? 'still ' : ''}copy. Extract colors from the original image.`,
                         'M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7z',
                         handleToggleBlur,
                         blurred,

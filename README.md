@@ -22,6 +22,8 @@ This is a personal fork of [omacom/aether](https://github.com/omacom/aether), ba
 
 ### Wallpaper Tools
 - Search and download wallpapers from wallhaven.cc directly in the app
+- Browse a curated gallery of animated and still wallpapers
+- Preview GIF wallpapers in motion and apply them with their animation
 - Browse public GitHub repositories for wallpapers
 - Export favorite wallpapers as a ZIP archive with source metadata
 - Apply a blurred wallpaper variant while extraction uses the original image

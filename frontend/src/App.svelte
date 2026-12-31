@@ -6,6 +6,7 @@
     import TargetAppsStrip from '$lib/components/layout/TargetAppsStrip.svelte';
     import ThemeEditor from '$lib/components/editor/ThemeEditor.svelte';
     import WallhavenBrowser from '$lib/components/wallhaven/WallhavenBrowser.svelte';
+    import GalleryBrowser from '$lib/components/gallery/GalleryBrowser.svelte';
     import GitHubBrowser from '$lib/components/github/GitHubBrowser.svelte';
     import LocalBrowser from '$lib/components/local/LocalBrowser.svelte';
     import FavoritesView from '$lib/components/favorites/FavoritesView.svelte';
@@ -47,6 +48,7 @@
     const VALID_TABS: readonly Tab[] = [
         'editor',
         'wallhaven',
+        'gallery',
         'github',
         'local',
         'favorites',
@@ -575,6 +577,8 @@
                     <ThemeEditor />
                 {:else if activeTab === 'wallhaven'}
                     <WallhavenBrowser />
+                {:else if activeTab === 'gallery'}
+                    <GalleryBrowser />
                 {:else if activeTab === 'github'}
                     <GitHubBrowser />
                 {:else if activeTab === 'local'}

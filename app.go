@@ -18,6 +18,7 @@ import (
 	"aether/internal/extraction"
 	"aether/internal/favexport"
 	"aether/internal/favorites"
+	"aether/internal/gallery"
 	"aether/internal/githubsource"
 	"aether/internal/icontheme"
 	"aether/internal/omarchy"
@@ -468,6 +469,24 @@ func (a *App) ListGitHubImages(rawURL string) (*githubsource.ListContentsResult,
 // GetGitHubThumbnail returns a bounded, cached preview for a remote wallpaper.
 func (a *App) GetGitHubThumbnail(rawURL string) (*githubsource.ThumbnailResult, error) {
 	return githubsource.DownloadThumbnail(rawURL)
+}
+
+// ListGallery returns the curated wallpapers that ship with Aether.
+func (a *App) ListGallery() ([]gallery.Wallpaper, error) {
+	return gallery.List()
+}
+
+// ReadRemoteImage returns a remote image as a data URL. It keeps the frames of
+// an animated image and reuses the download behind its thumbnail.
+func (a *App) ReadRemoteImage(rawURL string) (string, error) {
+	path, err := wallpaper.DownloadToCache(rawURL, wallpaper.MaxImageBytes)
+	if err != nil {
+		return "", err
+	}
+	if err := wallpaper.ValidateImageFile(path); err != nil {
+		return "", err
+	}
+	return a.ReadImageAsDataURL(path)
 }
 
 // BlurWallpaper prepares a cached preview of the derived wallpaper.

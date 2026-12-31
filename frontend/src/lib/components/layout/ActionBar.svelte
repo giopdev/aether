@@ -648,6 +648,8 @@
                 {#if totalResults > 0}
                     <span>{totalResults.toLocaleString()} results</span>
                 {/if}
+            {:else if activeTab === 'gallery'}
+                <span>Curated from public GitHub repositories</span>
             {:else if activeTab === 'github'}
                 <span>Public repositories</span>
             {:else if activeTab === 'local'}

@@ -42,6 +42,12 @@
             icon: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
         },
         {
+            id: 'gallery',
+            label: 'Gallery',
+            // Framed picture
+            icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+        },
+        {
             id: 'github',
             label: 'GitHub',
             icon: '<circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 8v8M18 8a11 11 0 0 1-9 11"/>',
@@ -134,7 +140,7 @@
                 aria-current={activeTab === tab.id ? 'page' : undefined}
             >
                 <svg
-                    class="h-3.5 w-3.5 shrink-0"
+                    class="hidden h-3.5 w-3.5 shrink-0 lg:block"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -164,7 +170,7 @@
             <span class="hidden flex-1 truncate text-left xl:inline"
                 >Search commands…</span
             >
-            <Kbd class="text-fg-dimmed">Ctrl P</Kbd>
+            <Kbd class="text-fg-dimmed whitespace-nowrap">Ctrl P</Kbd>
         </button>
         {#snippet settingsIcon()}
             <svg

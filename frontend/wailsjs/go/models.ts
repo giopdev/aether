@@ -58,6 +58,37 @@ export namespace favorites {
 
 }
 
+export namespace gallery {
+	
+	export class Wallpaper {
+	    url: string;
+	    pageURL: string;
+	    title: string;
+	    collection: string;
+	    width: number;
+	    height: number;
+	    size: number;
+	    animated: boolean;
+	
+	    static createFrom(source: any = {}) {
+	        return new Wallpaper(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.url = source["url"];
+	        this.pageURL = source["pageURL"];
+	        this.title = source["title"];
+	        this.collection = source["collection"];
+	        this.width = source["width"];
+	        this.height = source["height"];
+	        this.size = source["size"];
+	        this.animated = source["animated"];
+	    }
+	}
+
+}
+
 export namespace githubsource {
 	
 	export class ImageInfo {
@@ -950,6 +981,7 @@ export namespace wallhaven {
 	    resolution: string;
 	    file_size: number;
 	    category: string;
+	    purity: string;
 	    thumbs: Record<string, string>;
 	
 	    static createFrom(source: any = {}) {
@@ -964,6 +996,7 @@ export namespace wallhaven {
 	        this.resolution = source["resolution"];
 	        this.file_size = source["file_size"];
 	        this.category = source["category"];
+	        this.purity = source["purity"];
 	        this.thumbs = source["thumbs"];
 	    }
 	}

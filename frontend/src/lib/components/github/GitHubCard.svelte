@@ -17,12 +17,20 @@
 
     let {
         image,
+        resolution = '',
         onpreview,
-    }: {image: githubsource.ImageInfo; onpreview: () => void} = $props();
+        onvisit,
+    }: {
+        image: Pick<githubsource.ImageInfo, 'name' | 'url' | 'size'>;
+        resolution?: string;
+        onpreview: () => void;
+        onvisit?: () => void;
+    } = $props();
     let card = $state<HTMLDivElement | null>(null);
     let thumbSrc = $state('');
     let localPath = $state('');
-    let dimensions = $state('');
+    let measured = $state('');
+    let dimensions = $derived(resolution || measured);
     let thumbError = $state(false);
     let loading = $state(false);
     let busy = $state(false);
@@ -54,7 +62,7 @@
             const result = await GetGitHubThumbnail(image.url);
             if (!current) return;
             thumbSrc = result.dataURL;
-            dimensions = `${result.width}×${result.height}`;
+            measured = `${result.width}×${result.height}`;
         } catch {
             if (current) thumbError = true;
         } finally {
@@ -125,6 +133,8 @@
         onfavorite={favorite}
         onwallpaperonly={() => applyWallpaperOnly(image.url)}
         {onpreview}
+        {onvisit}
+        visitTitle="Open on GitHub"
     >
         {#snippet thumb()}
             {#if thumbSrc}<img

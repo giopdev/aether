@@ -1,7 +1,8 @@
 # GitHub Source
 
 Use GitHub as a wallpaper source for Aether themes.
-The browser supports public repositories and the same still-image formats as Local.
+The browser supports public repositories and the same image formats as Local, including GIF.
+See [Gallery](gallery.md) for a curated set of wallpapers.
 
 ## Browse a repository
 

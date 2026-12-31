@@ -8,6 +8,7 @@ import {githubsource} from '../models';
 import {icontheme} from '../models';
 import {omarchy} from '../models';
 import {ipc} from '../models';
+import {gallery} from '../models';
 import {wallpaper} from '../models';
 import {wallhaven} from '../models';
 
@@ -105,6 +106,8 @@ export function IsPreviewCached(arg1:string):Promise<boolean>;
 
 export function ListBlueprints():Promise<Array<Record<string, any>>>;
 
+export function ListGallery():Promise<Array<gallery.Wallpaper>>;
+
 export function ListGitHubImages(arg1:string):Promise<githubsource.ListContentsResult>;
 
 export function ListInstalledIconThemes():Promise<Array<icontheme.ThemeSummary>>;
@@ -120,6 +123,8 @@ export function OpenFileDialog():Promise<string>;
 export function PreviewExtractColors(arg1:string,arg2:boolean,arg3:string):Promise<any>;
 
 export function ReadImageAsDataURL(arg1:string):Promise<string>;
+
+export function ReadRemoteImage(arg1:string):Promise<string>;
 
 export function RefreshInstalledIconThemes():Promise<Array<icontheme.ThemeSummary>>;
 

@@ -1,14 +1,16 @@
 <script lang="ts">
     import type {Snippet} from 'svelte';
     import TagPicker from './TagPicker.svelte';
+    import {isGif, loadAnimation} from '$lib/utils/gif';
 
-    // Shared card for the Wallhaven, GitHub, Local, and Favorites grids. The
+    // Shared card for the Wallhaven, Gallery, GitHub, Local, and Favorites grids. The
     // thumbnail source differs per view, so it arrives as a `thumb` snippet.
     // Hover or keyboard focus shows the actions over the image. The favourite
     // heart renders only when `onfavorite` is supplied, and the source link
     // only when `onvisit` is supplied. Clicking the thumbnail or the Use
     // button selects the wallpaper. `meta` replaces the default metadata row
-    // (label picker, name, and `detail`).
+    // (label picker, name, and `detail`). Thumbnails are still, so a GIF plays
+    // over its thumbnail on hover.
     let {
         path,
         name,
@@ -49,6 +51,32 @@
         meta?: Snippet;
     } = $props();
 
+    // Skips the GIFs that the pointer only crosses on its way elsewhere.
+    const PLAY_DELAY_MS = 150;
+
+    let animated = $derived(isGif(path));
+    let hovered = $state(false);
+    let animation = $state('');
+
+    $effect(() => {
+        if (!hovered || !animated) return;
+        const source = path;
+        let current = true;
+        const timer = setTimeout(async () => {
+            try {
+                const data = await loadAnimation(source);
+                if (current) animation = data;
+            } catch (error) {
+                console.error('GIF playback failed:', error);
+            }
+        }, PLAY_DELAY_MS);
+        return () => {
+            current = false;
+            clearTimeout(timer);
+            animation = '';
+        };
+    });
+
     const HEART =
         'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z';
 
@@ -74,6 +102,10 @@
 
 <div
     class="bg-bg-secondary border-border hover:border-border-focus group flex flex-col border transition-colors duration-100"
+    role="group"
+    aria-label={name}
+    onpointerenter={() => (hovered = true)}
+    onpointerleave={() => (hovered = false)}
 >
     <div class="bg-bg-primary relative aspect-video overflow-hidden">
         <button
@@ -84,7 +116,21 @@
             title={useTitle}
         >
             {@render thumb()}
+            {#if animation}
+                <img
+                    src={animation}
+                    alt=""
+                    class="absolute inset-0 h-full w-full object-cover"
+                />
+            {/if}
         </button>
+
+        {#if animated}
+            <span
+                class="{SCRIM} pointer-events-none absolute bottom-2 right-2 z-[1] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-white transition-opacity group-focus-within:opacity-0 group-hover:opacity-0"
+                >GIF</span
+            >
+        {/if}
 
         {#if isAdded}
             <span

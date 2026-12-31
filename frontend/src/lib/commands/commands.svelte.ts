@@ -57,6 +57,13 @@ export function buildCommands(): Command[] {
             run: () => setActiveTab('wallhaven'),
         },
         {
+            id: 'nav.gallery',
+            label: 'Go to Gallery',
+            category: 'Navigate',
+            keywords: 'curated animated gif live wallpapers',
+            run: () => setActiveTab('gallery'),
+        },
+        {
             id: 'nav.github',
             label: 'Go to GitHub',
             category: 'Navigate',

@@ -90,6 +90,10 @@ Or add to your Hyprland config:
 exec-once = swaybg -i ~/.config/aether/theme/backgrounds/wallpaper.jpg -m fill
 ```
 
+### Animated wallpapers
+
+A GIF wallpaper keeps its animation in `theme/backgrounds/`. The wallpaper program must support GIFs, as `hyprpaper` (with `hyprtoolkit` 0.8 or later) and `awww` do.
+
 ## Automatic Reload
 
 For applications that support live reload, changes apply immediately. Others may require:

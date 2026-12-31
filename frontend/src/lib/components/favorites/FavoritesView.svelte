@@ -329,7 +329,7 @@
             {:else}
                 <EmptyState
                     title="No favorites yet"
-                    body="Tap the heart on any wallpaper in Wallhaven or Local to save it here for quick access."
+                    body="Tap the heart on any wallpaper in Wallhaven, Gallery or Local to save it here for quick access."
                     actionLabel="Browse Wallhaven"
                     onaction={() => setActiveTab('wallhaven')}
                     secondaryLabel="Browse Local"
