@@ -222,7 +222,7 @@ aether --preview-template alacritty "Nord"
 aether --list-wallpapers
 aether --random-wallpaper
 aether --search-wallhaven "dark forest" --sorting relevance
-aether --search-wallhaven "mountains" --purity 100 --at-least 1920x1080 --json
+aether --search-wallhaven "mountains" --at-least 1920x1080 --json
 ```
 
 ### Favorites

@@ -73,7 +73,7 @@
                     : 'No wallpapers to show'}
                 body={getQuery()
                     ? `Nothing on wallhaven matches "${getQuery()}" with the current filters. Try a different query or reset filters.`
-                    : 'Try a search term, or browse by category and purity to discover wallpapers.'}
+                    : 'Try a search term, or browse by category to discover wallpapers.'}
                 actionLabel={getQuery() ? 'Clear search' : undefined}
                 onaction={getQuery()
                     ? () => {

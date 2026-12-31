@@ -96,7 +96,7 @@ func TestResolveImageURL(t *testing.T) {
 		if r.URL.Hostname() != "wallhaven.cc" || r.URL.Path != "/api/v1/w/abc123" || r.URL.Query().Get("apikey") != "a&b" {
 			t.Fatalf("unexpected API request: host %q, path %q", r.URL.Hostname(), r.URL.Path)
 		}
-		return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(`{"data":{"path":"` + imageURL + `"}}`))}, nil
+		return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(`{"data":{"purity":"sfw","path":"` + imageURL + `"}}`))}, nil
 	})
 	for _, rawURL := range []string{imageURL, "https://example.com/wallhaven.cc/w/abc123", "https://wallhaven.cc.example.com/w/abc123", "https://example.com/?url=wallhaven.cc/w/abc123"} {
 		if got, err := c.ResolveImageURL(rawURL); err != nil || got != rawURL || calls != 0 {
@@ -141,8 +141,8 @@ func TestAPIBodyBounds(t *testing.T) {
 		call    func(*Client) error
 	}{
 		{"search", `{"data":[],"meta":{"total":0}}`, func(c *Client) error { _, err := c.Search(SearchParams{}); return err }},
-		{"info", `{"data":{"path":"https://example.com/image.jpg"}}`, func(c *Client) error { _, err := c.Info("abc123"); return err }},
-		{"resolve", `{"data":{"path":"https://example.com/image.jpg"}}`, func(c *Client) error {
+		{"info", `{"data":{"purity":"sfw","path":"https://example.com/image.jpg"}}`, func(c *Client) error { _, err := c.Info("abc123"); return err }},
+		{"resolve", `{"data":{"purity":"sfw","path":"https://example.com/image.jpg"}}`, func(c *Client) error {
 			_, err := c.ResolveImageURL("https://wallhaven.cc/w/abc123")
 			return err
 		}},
@@ -302,7 +302,7 @@ func pageRecorder() (*Client, func() []string) {
 		mu.Lock()
 		pages = append(pages, page)
 		mu.Unlock()
-		body := `{"data":[{"id":"` + page + `"}],"meta":{"current_page":` + page + `,"last_page":10}}`
+		body := `{"data":[{"purity":"sfw","id":"` + page + `"}],"meta":{"current_page":` + page + `,"last_page":10}}`
 		return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(body))}, nil
 	})
 	return c, func() []string {
@@ -355,7 +355,7 @@ func TestSearchBatchReportsFailedPage(t *testing.T) {
 				if r.URL.Query().Get("page") == "2" {
 					status = http.StatusTooManyRequests
 				}
-				body := `{"data":[{"id":"a"}],"meta":{"current_page":1,"last_page":` + tc.lastPage + `}}`
+				body := `{"data":[{"purity":"sfw","id":"a"}],"meta":{"current_page":1,"last_page":` + tc.lastPage + `}}`
 				return &http.Response{StatusCode: status, Body: io.NopCloser(strings.NewReader(body))}, nil
 			})
 			_, err := c.SearchBatch(SearchParams{Page: 1}, 2)
@@ -378,5 +378,31 @@ func TestSearchMultiPageReportsStartPage(t *testing.T) {
 	}
 	if result.Meta.CurrentPage != 2 || result.Meta.LastPage != 10 {
 		t.Errorf("meta = %d/%d, want 2/10", result.Meta.CurrentPage, result.Meta.LastPage)
+	}
+}
+
+func TestOnlySafeWallpapers(t *testing.T) {
+	c := NewClient()
+	c.SetAPIKey("key")
+	respond := func(body string) {
+		c.http.Transport = roundTripFunc(func(r *http.Request) (*http.Response, error) {
+			if strings.HasSuffix(r.URL.Path, "/search") && r.URL.Query().Get("purity") != "100" {
+				t.Errorf("search asked for purity %q", r.URL.Query().Get("purity"))
+			}
+			return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(body))}, nil
+		})
+	}
+
+	respond(`{"data":[{"id":"a","purity":"sfw"},{"id":"b","purity":"sketchy"},{"id":"c","purity":"nsfw"}]}`)
+	result, err := c.Search(SearchParams{})
+	if err != nil || len(result.Data) != 1 || result.Data[0].ID != "a" {
+		t.Errorf("search returned %+v, error %v", result, err)
+	}
+
+	for _, purity := range []string{"sketchy", "nsfw", ""} {
+		respond(`{"data":{"path":"https://w.wallhaven.cc/full/ab/wallhaven-abc123.jpg","purity":"` + purity + `"}}`)
+		if _, err := c.ResolveImageURL("https://wallhaven.cc/w/abc123"); err == nil {
+			t.Errorf("accepted a wallpaper with purity %q", purity)
+		}
 	}
 }

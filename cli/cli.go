@@ -191,7 +191,6 @@ Wallpapers:
     --page N                                Starting page number (default 1)
     --pages N                               (--wallhaven-thumbs only) Fetch N consecutive pages concurrently
     --categories 111                        Bitmask: General/Anime/People
-    --purity 100                            Bitmask: SFW/Sketchy/NSFW
     --sorting date_added|relevance|random|views|favorites|toplist
     --order desc|asc
     --at-least 1920x1080                    Minimum resolution

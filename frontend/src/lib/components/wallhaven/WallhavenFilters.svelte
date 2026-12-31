@@ -4,8 +4,6 @@
         setQuery,
         getCategories,
         toggleCategory,
-        getPurity,
-        togglePurity,
         getSorting,
         setSorting,
         getOrder,
@@ -37,13 +35,6 @@
     }
 
     const categoryLabels = ['General', 'Anime', 'People'];
-    const purityLabels = ['SFW', 'Sketchy', 'NSFW'];
-    // Active purity chips take the color of their content rating.
-    const purityActive = [
-        'text-success border-success bg-success/14',
-        'text-warning border-warning bg-warning/14',
-        'text-destructive border-destructive bg-destructive/14',
-    ];
     const CHIP = 'h-6 border px-[9px] text-[11.5px] transition-colors';
     const CHIP_OFF = 'text-fg-dimmed border-border hover:text-fg-secondary';
     const colorPresets = [
@@ -144,26 +135,6 @@
 
         <span class="bg-border h-4 w-px"></span>
 
-        <div class="flex items-center gap-1" title="Purity">
-            {#each purityLabels as label, i}
-                {@const locked = i === 2 && !getApiKey()}
-                <button
-                    type="button"
-                    class="{CHIP} {locked
-                        ? 'text-fg-dimmed/50 border-border cursor-not-allowed'
-                        : getPurity()[i] === '1'
-                          ? purityActive[i]
-                          : CHIP_OFF}"
-                    onclick={() => togglePurity(i)}
-                    aria-pressed={getPurity()[i] === '1'}
-                    title={locked ? 'NSFW requires an API key' : ''}
-                    >{label}</button
-                >
-            {/each}
-        </div>
-
-        <span class="bg-border h-4 w-px"></span>
-
         <div class="relative">
             <select
                 class="!border-border text-fg-secondary hover:!border-border-focus focus:!border-accent h-6 border !bg-transparent pl-2 pr-7 text-[11.5px] outline-none transition-colors"
@@ -238,7 +209,7 @@
             <label class="flex min-w-[240px] flex-1 items-center gap-2">
                 <span
                     class="text-fg-dimmed shrink-0 text-[11.5px]"
-                    title="Required for NSFW and larger result pages"
+                    title="Optional. Raises the request limit and the results on each page."
                 >
                     API key
                 </span>

@@ -385,7 +385,7 @@ Search wallhaven.cc from the command line:
 
 ```bash
 aether --search-wallhaven "dark forest"
-aether --search-wallhaven "mountains" --sorting relevance --purity 100 --page 2 --json
+aether --search-wallhaven "mountains" --sorting relevance --page 2 --json
 ```
 
 **Options:**
@@ -393,7 +393,6 @@ aether --search-wallhaven "mountains" --sorting relevance --purity 100 --page 2 
 | Option | Description |
 |--------|-------------|
 | `--categories` | Filter categories (default "111" = all) |
-| `--purity` | Purity filter (default "100" = SFW) |
 | `--sorting` | Sort by: date_added, relevance, random, views, favorites, toplist |
 | `--order` | Sort order: desc, asc |
 | `--page` | Page number |

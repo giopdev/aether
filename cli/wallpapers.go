@@ -15,7 +15,6 @@ import (
 func runSearchWallhaven(args []string) int {
 	jsonOut, args := stripJSON(args)
 	categories, args := parseFlag(args, "--categories")
-	purity, args := parseFlag(args, "--purity")
 	sorting, args := parseFlag(args, "--sorting")
 	order, args := parseFlag(args, "--order")
 	pageStr, args := parseFlag(args, "--page")
@@ -24,7 +23,7 @@ func runSearchWallhaven(args []string) int {
 	colors, args := parseFlag(args, "--colors")
 
 	if len(args) == 0 {
-		msg := "Usage: aether --search-wallhaven <query> [--categories 111] [--purity 100] [--sorting relevance] [--page 1]"
+		msg := "Usage: aether --search-wallhaven <query> [--categories 111] [--sorting relevance] [--page 1]"
 		if jsonOut {
 			return printErrorJSON(msg)
 		}
@@ -37,9 +36,6 @@ func runSearchWallhaven(args []string) int {
 	}
 	if categories != "" {
 		params.Categories = categories
-	}
-	if purity != "" {
-		params.Purity = purity
 	}
 	if sorting != "" {
 		params.Sorting = sorting
@@ -85,12 +81,11 @@ func runSearchWallhaven(args []string) int {
 	return 0
 }
 
-// wallhavenSearchParams centralises the common --categories / --purity /
+// wallhavenSearchParams centralises the common --categories /
 // --sorting / --order / --page / --at-least / --colors flag parsing shared by
 // the wallhaven CLI subcommands.
 func wallhavenSearchParams(args []string) (wallhaven.SearchParams, []string) {
 	categories, args := parseFlag(args, "--categories")
-	purity, args := parseFlag(args, "--purity")
 	sorting, args := parseFlag(args, "--sorting")
 	order, args := parseFlag(args, "--order")
 	pageStr, args := parseFlag(args, "--page")
@@ -101,9 +96,6 @@ func wallhavenSearchParams(args []string) (wallhaven.SearchParams, []string) {
 	params := wallhaven.SearchParams{}
 	if categories != "" {
 		params.Categories = categories
-	}
-	if purity != "" {
-		params.Purity = purity
 	}
 	if sorting != "" {
 		params.Sorting = sorting

@@ -4,7 +4,6 @@ package wallhaven
 type SearchParams struct {
 	Query       string `json:"q"`
 	Categories  string `json:"categories"` // "111" = all, "100" = general, etc.
-	Purity      string `json:"purity"`     // "100" = SFW
 	Sorting     string `json:"sorting"`    // date_added, relevance, random, views, favorites, toplist
 	Order       string `json:"order"`      // desc, asc
 	Page        int    `json:"page"`
@@ -38,3 +37,11 @@ type WallpaperInfo struct {
 	Purity     string            `json:"purity"`
 	Thumbs     map[string]string `json:"thumbs"`
 }
+
+const (
+	safePurityFilter = "100"
+	safePurity       = "sfw"
+)
+
+// isSafe reports whether Wallhaven rates the wallpaper safe for work.
+func (w WallpaperInfo) isSafe() bool { return w.Purity == safePurity }

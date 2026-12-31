@@ -920,7 +920,6 @@ export namespace wallhaven {
 	export class SearchParams {
 	    q: string;
 	    categories: string;
-	    purity: string;
 	    sorting: string;
 	    order: string;
 	    page: number;
@@ -936,7 +935,6 @@ export namespace wallhaven {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.q = source["q"];
 	        this.categories = source["categories"];
-	        this.purity = source["purity"];
 	        this.sorting = source["sorting"];
 	        this.order = source["order"];
 	        this.page = source["page"];
@@ -952,7 +950,6 @@ export namespace wallhaven {
 	    resolution: string;
 	    file_size: number;
 	    category: string;
-	    purity: string;
 	    thumbs: Record<string, string>;
 	
 	    static createFrom(source: any = {}) {
@@ -967,7 +964,6 @@ export namespace wallhaven {
 	        this.resolution = source["resolution"];
 	        this.file_size = source["file_size"];
 	        this.category = source["category"];
-	        this.purity = source["purity"];
 	        this.thumbs = source["thumbs"];
 	    }
 	}

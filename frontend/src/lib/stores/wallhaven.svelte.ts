@@ -10,7 +10,6 @@ const RESOLUTION_RE = /^\d+x\d+$/;
 
 let query = $state('');
 let categories = $state('111');
-let purity = $state('100');
 let sorting = $state('date_added');
 let order = $state('desc');
 let page = $state(1);
@@ -51,7 +50,6 @@ async function loadConfigFromFile() {
                 detectedResolution = config.detectedResolution;
             }
             if (config.categories) categories = config.categories;
-            if (config.purity) purity = config.purity;
             if (config.sorting) sorting = config.sorting;
             if (typeof config.resolutions === 'string') {
                 atleast = config.resolutions;
@@ -71,12 +69,10 @@ function persist() {
             return SaveWallhavenConfig({
                 apiKey,
                 categories,
-                purity,
                 sorting,
                 order,
                 resolutions: atleast,
                 resolutionExact,
-                purityControlsEnabled: true,
             });
         })
         .catch(() => {});
@@ -88,9 +84,6 @@ export function getQuery(): string {
 }
 export function getCategories(): string {
     return categories;
-}
-export function getPurity(): string {
-    return purity;
 }
 export function getSorting(): string {
     return sorting;
@@ -175,16 +168,6 @@ export function toggleCategory(index: number): void {
     persist();
 }
 
-// --- Purity helpers (bitmask: SFW=1xx, Sketchy=x1x, NSFW=xx1) ---
-export function togglePurity(index: number): void {
-    if (index === 2 && !apiKey) return;
-    const chars = purity.split('');
-    chars[index] = chars[index] === '1' ? '0' : '1';
-    if (chars.every(c => c === '0')) return;
-    purity = chars.join('');
-    persist();
-}
-
 // --- Actions ---
 export async function initializeSearch(): Promise<void> {
     await configReady;
@@ -226,7 +209,6 @@ async function doSearch(append: boolean): Promise<void> {
                 : {
                       q: query,
                       categories,
-                      purity,
                       sorting,
                       order,
                       page: 1,

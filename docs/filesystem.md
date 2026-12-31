@@ -27,7 +27,7 @@ User settings and persistent data.
 |------|---------|
 | `blueprints/*.json` | Saved color schemes with wallpaper reference |
 | `settings.json` | Light mode, template toggles, adjustments |
-| `wallhaven.json` | API key for NSFW content access |
+| `wallhaven.json` | Wallhaven API key and search filters |
 | `favorites.json` | List of favorited wallpaper paths/URLs |
 
 ## Cache (`~/.cache/aether/`)

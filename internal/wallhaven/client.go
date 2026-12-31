@@ -11,6 +11,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -56,11 +57,7 @@ func (c *Client) Search(params SearchParams) (*SearchResult, error) {
 	}
 	q.Set("categories", categories)
 
-	purity := params.Purity
-	if purity == "" {
-		purity = "100"
-	}
-	q.Set("purity", purity)
+	q.Set("purity", safePurityFilter)
 
 	sorting := params.Sorting
 	if sorting == "" {
@@ -99,6 +96,7 @@ func (c *Client) Search(params SearchParams) (*SearchResult, error) {
 	if err := c.getJSON(reqURL, &result); err != nil {
 		return nil, err
 	}
+	result.Data = slices.DeleteFunc(result.Data, func(w WallpaperInfo) bool { return !w.isSafe() })
 
 	return &result, nil
 }
@@ -237,6 +235,10 @@ func (c *Client) Info(id string) (*WallpaperInfo, error) {
 	}
 	if err := c.getJSON(reqURL, &result); err != nil {
 		return nil, err
+	}
+
+	if !result.Data.isSafe() {
+		return nil, fmt.Errorf("wallpaper %q is not rated safe for work", id)
 	}
 
 	return &result.Data, nil

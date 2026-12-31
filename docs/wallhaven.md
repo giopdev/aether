@@ -10,6 +10,8 @@ Aether integrates with [wallhaven.cc](https://wallhaven.cc) to browse and downlo
 - **Resolution filter**: Set minimum resolution (e.g., 1920x1080)
 - **Pagination**: Browse through results easily
 
+Aether shows only wallpapers that Wallhaven rates safe for work.
+
 ## Setup
 
 1. Click **Find Wallpaper** tab
@@ -20,7 +22,6 @@ Aether integrates with [wallhaven.cc](https://wallhaven.cc) to browse and downlo
 
 An API key unlocks additional features:
 
-- Access to NSFW content (if enabled in your wallhaven account)
 - Higher rate limits
 - Favorites sync
 
