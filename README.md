@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/58bb3de6-d425-4f8e-a01c-79da7a26a9f0
 
 A visual theming application for Linux desktops. Extract colors from wallpapers and apply cohesive themes across your entire desktop.
 
-This is a personal fork of [omacom/aether](https://github.com/omacom/aether), based on the last revision that supports standalone use on any distribution. Package builds handle updates. See the [Standalone Guide](docs/standalone.md) for setup.
+This is a personal fork of [omacom/aether](https://github.com/omacom/aether), based on the last revision that supports standalone use on any distribution. It includes selected fixes and speedups from later upstream releases. Package builds handle updates. See the [Standalone Guide](docs/standalone.md) for setup.
 
 ## Features
 
