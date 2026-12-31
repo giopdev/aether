@@ -8,9 +8,9 @@ https://github.com/user-attachments/assets/58bb3de6-d425-4f8e-a01c-79da7a26a9f0
 
 # Aether
 
-A visual theming application for [Omarchy](https://omarchy.org). Extract colors from wallpapers and apply cohesive themes across your entire desktop.
+A visual theming application for Linux desktops. Extract colors from wallpapers and apply cohesive themes across your entire desktop.
 
-> **Not using Omarchy?** Aether works standalone on any Linux desktop. See the [Standalone Guide](docs/standalone.md) for setup.
+This is a personal fork of [omacom/aether](https://github.com/omacom/aether), based on the last revision that supports standalone use on any distribution. Package builds handle updates. See the [Standalone Guide](docs/standalone.md) for setup.
 
 ## Features
 
@@ -49,42 +49,14 @@ A visual theming application for [Omarchy](https://omarchy.org). Extract colors 
 
 ## Quick Start
 
-### Install (Arch Linux)
-
-```bash
-yay -S aether
-```
-
-### Install (Debian / Ubuntu)
-
-Download the `.deb` from the [latest release](https://github.com/omacom/aether/releases/latest):
-
-```bash
-sudo dpkg -i aether_*.deb
-sudo apt-get install -f
-```
-
 ### Build from Source
 
-```bash
-# Arch
-sudo pacman -S go webkit2gtk
-
-# Debian/Ubuntu
-sudo apt install golang libgtk-3-dev libwebkit2gtk-4.1-dev
-
-git clone https://github.com/omacom/aether.git
-cd aether && make build
-```
-
-### Package-managed installs
-
-When pacman owns the `aether` binary, Aether does not check for releases or upgrade itself. `aether upgrade` prints the update command instead: `omarchy-update`, `yay -Syu`, `paru -Syu` or `sudo pacman -Syu`.
-
-To set this behavior in other packages, give the update command at build time:
+Requires Go 1.25+, Node.js 22+, `webkit2gtk-4.1`, and `gtk3`.
 
 ```bash
-wails build -tags webkit2_41 -ldflags "-X 'aether/internal/update.packageUpdateCommand=sudo dnf upgrade aether'"
+git clone https://github.com/giopdev/aether.git
+cd aether
+go run github.com/wailsapp/wails/v2/cmd/wails@v2.16.0 build -tags webkit2_41
 ```
 
 ### Basic Usage
